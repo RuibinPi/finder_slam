@@ -1,0 +1,9 @@
+# ROS 2 colcon workspace outputs
+/build/
+/install/
+/log/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
