@@ -1,0 +1,940 @@
+[33m[ WARN] [1796185905.117836]: BagImageDatasetReader: truncated 2404 / 2806 images (frequency)[0m
+importing libraries
+Initializing cam0:
+	Camera model:	  pinhole-radtan
+	Dataset:          /data/camera_calib.bag
+	Topic:            /image_raw
+	Number of images: 402
+Extracting calibration target corners
+the rosdep view is empty: call 'sudo rosdep init' and 'rosdep update'
+
+  Progress 16 / 402 	 Time remaining: 4s                  
+  Progress 88 / 402 	 Time remaining: 2s                  
+  Progress 156 / 402 	 Time remaining: 1s                  
+  Progress 234 / 402 	 Time remaining: 1s                  
+  Progress 310 / 402 	 Time remaining: 0s                  
+  Progress 390 / 402 	 Time remaining: 0s                  Initialization of focal length failed. Provide manual initialization: 
+Initializing focal length to 450
+
+  Extracted corners for 396 images (of 402 images)                              
+	Projection initialized to: [740.82615522 740.39719606 275.85100749 235.45611445]
+	Distortion initialized to: [ 0.07279985 -0.04069012 -0.00028465  0.00042855]
+initializing initial guesses
+initialized cam0 to:
+	 projection cam0: [740.82615522 740.39719606 275.85100749 235.45611445]
+	 distortion cam0: [ 0.07279985 -0.04069012 -0.00028465  0.00042855]
+initializing calibrator
+starting calibration...
+
+  Progress 1 / 396 	 Time remaining: 4s                  
+  Progress 2 / 396 	 Time remaining: 2s                  
+  Progress 3 / 396 	 Time remaining: 1s                  
+  Progress 4 / 396 	 Time remaining: 1s                  
+  Progress 5 / 396 	 Time remaining: 1s                  
+  Progress 6 / 396 	 Time remaining: 1s                  
+  Progress 7 / 396 	 Time remaining: 1s                  
+  Progress 8 / 396 	 Time remaining: 1s                  
+  Progress 9 / 396 	 Time remaining: 1s                  
+  Progress 10 / 396 	 Time remaining: 1s                  
+  Progress 11 / 396 	 Time remaining: 1s                  
+  Progress 12 / 396 	 Time remaining: 1s                  
+  Progress 13 / 396 	 Time remaining: 1s                  
+  Progress 14 / 396 	 Time remaining: 1s                  
+  Progress 15 / 396 	 Time remaining: 1s                  
+  Progress 16 / 396 	 Time remaining: 1s                  
+  Progress 17 / 396 	 Time remaining: 1s                  
+  Progress 18 / 396 	 Time remaining: 1s                  
+  Progress 19 / 396 	 Time remaining: 1s                  
+  Progress 20 / 396 	 Time remaining: 1s                  
+  Progress 21 / 396 	 Time remaining: 1s                  
+  Progress 22 / 396 	 Time remaining: 1s                  
+
+Filtering outliers in all batches...
+
+  Progress 1 / 21 	 Time remaining: 0s                  
+  Progress 2 / 21 	 Time remaining: 0s                  
+  Progress 3 / 21 	 Time remaining: 0s                  
+  Progress 4 / 21 	 Time remaining: 0s                  
+  Progress 5 / 21 	 Time remaining: 0s                  
+  Progress 6 / 21 	 Time remaining: 0s                  
+  Progress 7 / 21 	 Time remaining: 0s                  
+  Progress 8 / 21 	 Time remaining: 0s                  
+  Progress 9 / 21 	 Time remaining: 0s                  
+  Progress 10 / 21 	 Time remaining: 0s                  
+  Progress 11 / 21 	 Time remaining: 0s                  
+  Progress 12 / 21 	 Time remaining: 0s                  
+  Progress 13 / 21 	 Time remaining: 0s                  
+  Progress 14 / 21 	 Time remaining: 0s                  
+  Progress 15 / 21 	 Time remaining: 0s                  
+  Progress 16 / 21 	 Time remaining: 0s                  
+  Progress 17 / 21 	 Time remaining: 0s                  
+  Progress 18 / 21 	 Time remaining: 0s                  
+  Progress 19 / 21 	 Time remaining: 0s                  
+  Progress 20 / 21 	 Time remaining: 0s                  
+  Progress 21 / 21 	 Time remaining:                   
+  Progress 23 / 396 	 Time remaining: 5s                  
+  Progress 24 / 396 	 Time remaining: 5s                  
+  Progress 25 / 396 	 Time remaining: 5s                  
+------------------------------------------------------------------
+
+Processed 26 of 396 views with 21 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.DistortedPinholeCameraGeometry'>
+    distortion: [ 0.07510057 -0.04120799 -0.00047962  0.00024047] +- [0.00874619 0.03648732 0.0010075  0.00121541]
+    projection: [742.22692348 741.82274382 275.37001379 235.0429059 ] +- [3.02508252 3.0133326  2.29637412 2.00847478]
+    reprojection error: [-0.000002, 0.000001] +- [0.196458, 0.192877]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 6
+    Cols: 6
+    Size: 0.038 [m]
+    Spacing 0.011399999999999999 [m]
+
+------------------------------------------------------------------
+
+  Progress 26 / 396 	 Time remaining: 5s                  
+  Progress 27 / 396 	 Time remaining: 5s                  
+  Progress 28 / 396 	 Time remaining: 5s                  
+  Progress 29 / 396 	 Time remaining: 5s                  
+  Progress 30 / 396 	 Time remaining: 5s                  
+  Progress 31 / 396 	 Time remaining: 5s                  
+  Progress 32 / 396 	 Time remaining: 5s                  
+  Progress 33 / 396 	 Time remaining: 4s                  
+  Progress 34 / 396 	 Time remaining: 5s                  
+  Progress 35 / 396 	 Time remaining: 5s                  
+  Progress 36 / 396 	 Time remaining: 4s                  
+  Progress 37 / 396 	 Time remaining: 4s                  
+  Progress 38 / 396 	 Time remaining: 4s                  
+  Progress 39 / 396 	 Time remaining: 4s                  
+  Progress 40 / 396 	 Time remaining: 4s                  
+  Progress 41 / 396 	 Time remaining: 4s                  
+  Progress 42 / 396 	 Time remaining: 4s                  
+  Progress 43 / 396 	 Time remaining: 5s                  
+  Progress 44 / 396 	 Time remaining: 4s                  
+  Progress 45 / 396 	 Time remaining: 4s                  
+  Progress 46 / 396 	 Time remaining: 4s                  
+  Progress 47 / 396 	 Time remaining: 5s                  
+  Progress 48 / 396 	 Time remaining: 5s                  
+  Progress 49 / 396 	 Time remaining: 4s                  
+  Progress 50 / 396 	 Time remaining: 5s                  
+------------------------------------------------------------------
+
+Processed 51 of 396 views with 33 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.DistortedPinholeCameraGeometry'>
+    distortion: [ 0.07537316 -0.04461557 -0.00047767  0.00037935] +- [0.00658304 0.02643613 0.00077077 0.0009556 ]
+    projection: [741.81455549 741.40928319 275.72332082 235.2402961 ] +- [2.09893926 2.13586045 1.80006887 1.46141188]
+    reprojection error: [-0.000004, -0.000002] +- [0.205015, 0.198093]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 6
+    Cols: 6
+    Size: 0.038 [m]
+    Spacing 0.011399999999999999 [m]
+
+------------------------------------------------------------------
+
+  Progress 51 / 396 	 Time remaining: 5s                  
+  Progress 52 / 396 	 Time remaining: 5s                  
+  Progress 53 / 396 	 Time remaining: 5s                  
+  Progress 54 / 396 	 Time remaining: 5s                  
+  Progress 55 / 396 	 Time remaining: 5s                  
+  Progress 56 / 396 	 Time remaining: 5s                  
+  Progress 57 / 396 	 Time remaining: 5s                  
+  Progress 58 / 396 	 Time remaining: 5s                  
+  Progress 59 / 396 	 Time remaining: 5s                  
+  Progress 60 / 396 	 Time remaining: 5s                  
+  Progress 61 / 396 	 Time remaining: 5s                  
+  Progress 62 / 396 	 Time remaining: 5s                  
+  Progress 63 / 396 	 Time remaining: 4s                  
+  Progress 64 / 396 	 Time remaining: 4s                  
+  Progress 65 / 396 	 Time remaining: 4s                  
+  Progress 66 / 396 	 Time remaining: 4s                  
+  Progress 67 / 396 	 Time remaining: 4s                  
+  Progress 68 / 396 	 Time remaining: 4s                  
+  Progress 69 / 396 	 Time remaining: 4s                  
+  Progress 70 / 396 	 Time remaining: 4s                  
+  Progress 71 / 396 	 Time remaining: 4s                  
+  Progress 72 / 396 	 Time remaining: 4s                  
+  Progress 73 / 396 	 Time remaining: 4s                  
+  Progress 74 / 396 	 Time remaining: 4s                  
+  Progress 75 / 396 	 Time remaining: 4s                  
+------------------------------------------------------------------
+
+Processed 76 of 396 views with 35 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.DistortedPinholeCameraGeometry'>
+    distortion: [ 0.07464718 -0.04239542 -0.0004005   0.00044152] +- [0.00637352 0.02565514 0.00074282 0.00093141]
+    projection: [741.59114928 741.19699942 275.75022094 235.4722508 ] +- [1.96984721 1.99971031 1.73763666 1.40664151]
+    reprojection error: [0.000002, 0.000001] +- [0.205155, 0.198236]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 6
+    Cols: 6
+    Size: 0.038 [m]
+    Spacing 0.011399999999999999 [m]
+
+------------------------------------------------------------------
+
+  Progress 76 / 396 	 Time remaining: 4s                  
+  Progress 77 / 396 	 Time remaining: 4s                  
+  Progress 78 / 396 	 Time remaining: 4s                  
+  Progress 79 / 396 	 Time remaining: 4s                  
+  Progress 80 / 396 	 Time remaining: 4s                  
+  Progress 81 / 396 	 Time remaining: 4s                  
+  Progress 82 / 396 	 Time remaining: 4s                  
+  Progress 83 / 396 	 Time remaining: 4s                  
+  Progress 84 / 396 	 Time remaining: 4s                  
+  Progress 85 / 396 	 Time remaining: 4s                  
+  Progress 86 / 396 	 Time remaining: 4s                  
+  Progress 87 / 396 	 Time remaining: 4s                  
+  Progress 88 / 396 	 Time remaining: 4s                  
+  Progress 89 / 396 	 Time remaining: 4s                  
+  Progress 90 / 396 	 Time remaining: 4s                  
+  Progress 91 / 396 	 Time remaining: 4s                  
+  Progress 92 / 396 	 Time remaining: 4s                  
+  Progress 93 / 396 	 Time remaining: 4s                  
+  Progress 94 / 396 	 Time remaining: 4s                  
+  Progress 95 / 396 	 Time remaining: 4s                  
+  Progress 96 / 396 	 Time remaining: 4s                  
+  Progress 97 / 396 	 Time remaining: 4s                  
+  Progress 98 / 396 	 Time remaining: 4s                  
+  Progress 99 / 396 	 Time remaining: 4s                  
+  Progress 100 / 396 	 Time remaining: 4s                  
+------------------------------------------------------------------
+
+Processed 101 of 396 views with 37 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.DistortedPinholeCameraGeometry'>
+    distortion: [ 0.07445205 -0.04249349 -0.00037048  0.00042369] +- [0.00613814 0.02456611 0.00071798 0.00090409]
+    projection: [741.20534361 740.7946857  275.66280724 235.49822489] +- [1.8768549  1.9066322  1.69383565 1.34970988]
+    reprojection error: [0.000000, -0.000000] +- [0.203257, 0.198837]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 6
+    Cols: 6
+    Size: 0.038 [m]
+    Spacing 0.011399999999999999 [m]
+
+------------------------------------------------------------------
+
+  Progress 101 / 396 	 Time remaining: 4s                  
+  Progress 102 / 396 	 Time remaining: 4s                  
+  Progress 103 / 396 	 Time remaining: 4s                  
+  Progress 104 / 396 	 Time remaining: 4s                  
+  Progress 105 / 396 	 Time remaining: 3s                  
+  Progress 106 / 396 	 Time remaining: 3s                  
+  Progress 107 / 396 	 Time remaining: 3s                  
+  Progress 108 / 396 	 Time remaining: 3s                  
+  Progress 109 / 396 	 Time remaining: 3s                  
+  Progress 110 / 396 	 Time remaining: 3s                  
+  Progress 111 / 396 	 Time remaining: 3s                  
+  Progress 112 / 396 	 Time remaining: 3s                  
+  Progress 113 / 396 	 Time remaining: 3s                  
+  Progress 114 / 396 	 Time remaining: 3s                  
+  Progress 115 / 396 	 Time remaining: 3s                  
+  Progress 116 / 396 	 Time remaining: 3s                  
+  Progress 117 / 396 	 Time remaining: 3s                  
+  Progress 118 / 396 	 Time remaining: 3s                  
+  Progress 119 / 396 	 Time remaining: 3s                  
+  Progress 120 / 396 	 Time remaining: 3s                  
+  Progress 121 / 396 	 Time remaining: 3s                  
+  Progress 122 / 396 	 Time remaining: 3s                  
+  Progress 123 / 396 	 Time remaining: 3s                  
+  Progress 124 / 396 	 Time remaining: 3s                  
+  Progress 125 / 396 	 Time remaining: 3s                  
+------------------------------------------------------------------
+
+Processed 126 of 396 views with 38 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.DistortedPinholeCameraGeometry'>
+    distortion: [ 0.07458062 -0.04323588 -0.00040632  0.00040411] +- [0.00603874 0.02414227 0.00070815 0.00089336]
+    projection: [741.17559109 740.77043368 275.59366436 235.42836913] +- [1.8289877  1.86094153 1.66824869 1.33082954]
+    reprojection error: [0.000005, -0.000002] +- [0.204798, 0.199518]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 6
+    Cols: 6
+    Size: 0.038 [m]
+    Spacing 0.011399999999999999 [m]
+
+------------------------------------------------------------------
+
+  Progress 126 / 396 	 Time remaining: 3s                  
+  Progress 127 / 396 	 Time remaining: 3s                  
+  Progress 128 / 396 	 Time remaining: 3s                  
+  Progress 129 / 396 	 Time remaining: 3s                  
+  Progress 130 / 396 	 Time remaining: 3s                  
+  Progress 131 / 396 	 Time remaining: 3s                  
+  Progress 132 / 396 	 Time remaining: 3s                  
+  Progress 133 / 396 	 Time remaining: 3s                  
+  Progress 134 / 396 	 Time remaining: 3s                  
+  Progress 135 / 396 	 Time remaining: 3s                  
+  Progress 136 / 396 	 Time remaining: 3s                  
+  Progress 137 / 396 	 Time remaining: 3s                  
+  Progress 138 / 396 	 Time remaining: 3s                  
+  Progress 139 / 396 	 Time remaining: 3s                  
+  Progress 140 / 396 	 Time remaining: 3s                  
+  Progress 141 / 396 	 Time remaining: 3s                  
+  Progress 142 / 396 	 Time remaining: 3s                  
+  Progress 143 / 396 	 Time remaining: 3s                  
+  Progress 144 / 396 	 Time remaining: 3s                  
+  Progress 145 / 396 	 Time remaining: 3s                  
+  Progress 146 / 396 	 Time remaining: 3s                  
+  Progress 147 / 396 	 Time remaining: 3s                  
+  Progress 148 / 396 	 Time remaining: 3s                  
+  Progress 149 / 396 	 Time remaining: 3s                  
+  Progress 150 / 396 	 Time remaining: 3s                  
+------------------------------------------------------------------
+
+Processed 151 of 396 views with 40 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.DistortedPinholeCameraGeometry'>
+    distortion: [ 0.07463957 -0.04440729 -0.00039752  0.00032257] +- [0.00583205 0.02334509 0.00068521 0.00085693]
+    projection: [741.22594577 740.81120983 275.45097109 235.47328199] +- [1.75457129 1.79177565 1.58746047 1.28913896]
+    reprojection error: [0.000005, -0.000001] +- [0.208802, 0.201368]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 6
+    Cols: 6
+    Size: 0.038 [m]
+    Spacing 0.011399999999999999 [m]
+
+------------------------------------------------------------------
+
+  Progress 151 / 396 	 Time remaining: 3s                  
+  Progress 152 / 396 	 Time remaining: 3s                  
+  Progress 153 / 396 	 Time remaining: 3s                  
+  Progress 154 / 396 	 Time remaining: 3s                  
+  Progress 155 / 396 	 Time remaining: 3s                  
+  Progress 156 / 396 	 Time remaining: 3s                  
+  Progress 157 / 396 	 Time remaining: 3s                  
+  Progress 158 / 396 	 Time remaining: 3s                  
+  Progress 159 / 396 	 Time remaining: 3s                  
+  Progress 160 / 396 	 Time remaining: 3s                  
+  Progress 161 / 396 	 Time remaining: 3s                  
+  Progress 162 / 396 	 Time remaining: 3s                  
+  Progress 163 / 396 	 Time remaining: 3s                  
+  Progress 164 / 396 	 Time remaining: 3s                  
+  Progress 165 / 396 	 Time remaining: 3s                  
+  Progress 166 / 396 	 Time remaining: 3s                  
+  Progress 167 / 396 	 Time remaining: 3s                  
+  Progress 168 / 396 	 Time remaining: 3s                  
+  Progress 169 / 396 	 Time remaining: 3s                  
+  Progress 170 / 396 	 Time remaining: 3s                  
+  Progress 171 / 396 	 Time remaining: 2s                  
+  Progress 172 / 396 	 Time remaining: 2s                  
+  Progress 173 / 396 	 Time remaining: 2s                  
+  Progress 174 / 396 	 Time remaining: 2s                  
+  Progress 175 / 396 	 Time remaining: 2s                  
+------------------------------------------------------------------
+
+Processed 176 of 396 views with 41 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.DistortedPinholeCameraGeometry'>
+    distortion: [ 0.07508816 -0.04668729 -0.00041488  0.00031145] +- [0.00572801 0.02288147 0.00067554 0.00084351]
+    projection: [741.11384412 740.70400604 275.42000647 235.42164186] +- [1.71793957 1.7570227  1.55742258 1.2716061 ]
+    reprojection error: [0.000001, 0.000002] +- [0.209468, 0.201714]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 6
+    Cols: 6
+    Size: 0.038 [m]
+    Spacing 0.011399999999999999 [m]
+
+------------------------------------------------------------------
+
+  Progress 176 / 396 	 Time remaining: 2s                  
+  Progress 177 / 396 	 Time remaining: 2s                  
+  Progress 178 / 396 	 Time remaining: 2s                  
+  Progress 179 / 396 	 Time remaining: 2s                  
+  Progress 180 / 396 	 Time remaining: 2s                  
+  Progress 181 / 396 	 Time remaining: 2s                  
+  Progress 182 / 396 	 Time remaining: 2s                  
+  Progress 183 / 396 	 Time remaining: 2s                  
+  Progress 184 / 396 	 Time remaining: 2s                  
+  Progress 185 / 396 	 Time remaining: 2s                  
+  Progress 186 / 396 	 Time remaining: 2s                  
+  Progress 187 / 396 	 Time remaining: 2s                  
+  Progress 188 / 396 	 Time remaining: 2s                  
+  Progress 189 / 396 	 Time remaining: 2s                  
+  Progress 190 / 396 	 Time remaining: 2s                  
+  Progress 191 / 396 	 Time remaining: 2s                  
+  Progress 192 / 396 	 Time remaining: 2s                  
+  Progress 193 / 396 	 Time remaining: 2s                  
+  Progress 194 / 396 	 Time remaining: 2s                  
+  Progress 195 / 396 	 Time remaining: 2s                  
+  Progress 196 / 396 	 Time remaining: 2s                  
+  Progress 197 / 396 	 Time remaining: 2s                  
+  Progress 198 / 396 	 Time remaining: 2s                  
+  Progress 199 / 396 	 Time remaining: 2s                  
+  Progress 200 / 396 	 Time remaining: 2s                  
+------------------------------------------------------------------
+
+Processed 201 of 396 views with 43 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.DistortedPinholeCameraGeometry'>
+    distortion: [ 0.07582591 -0.05080146 -0.00043318  0.00030707] +- [0.00552697 0.02190411 0.0006527  0.00081574]
+    projection: [741.06770571 740.65058312 275.39068767 235.33614008] +- [1.67727431 1.71150033 1.51304412 1.2298069 ]
+    reprojection error: [0.000000, 0.000001] +- [0.209158, 0.202092]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 6
+    Cols: 6
+    Size: 0.038 [m]
+    Spacing 0.011399999999999999 [m]
+
+------------------------------------------------------------------
+
+  Progress 201 / 396 	 Time remaining: 2s                  
+  Progress 202 / 396 	 Time remaining: 2s                  
+  Progress 203 / 396 	 Time remaining: 2s                  
+  Progress 204 / 396 	 Time remaining: 2s                  
+  Progress 205 / 396 	 Time remaining: 2s                  
+  Progress 206 / 396 	 Time remaining: 2s                  
+  Progress 207 / 396 	 Time remaining: 2s                  
+  Progress 208 / 396 	 Time remaining: 2s                  
+  Progress 209 / 396 	 Time remaining: 2s                  
+  Progress 210 / 396 	 Time remaining: 2s                  
+  Progress 211 / 396 	 Time remaining: 2s                  
+  Progress 212 / 396 	 Time remaining: 2s                  
+  Progress 213 / 396 	 Time remaining: 2s                  
+  Progress 214 / 396 	 Time remaining: 2s                  
+  Progress 215 / 396 	 Time remaining: 2s                  
+  Progress 216 / 396 	 Time remaining: 2s                  
+  Progress 217 / 396 	 Time remaining: 2s                  
+  Progress 218 / 396 	 Time remaining: 2s                  
+  Progress 219 / 396 	 Time remaining: 2s                  
+  Progress 220 / 396 	 Time remaining: 2s                  
+  Progress 221 / 396 	 Time remaining: 2s                  
+  Progress 222 / 396 	 Time remaining: 2s                  
+  Progress 223 / 396 	 Time remaining: 2s                  
+  Progress 224 / 396 	 Time remaining: 2s                  
+  Progress 225 / 396 	 Time remaining: 2s                  
+------------------------------------------------------------------
+
+Processed 226 of 396 views with 44 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.DistortedPinholeCameraGeometry'>
+    distortion: [ 0.07581516 -0.05062632 -0.000374    0.00035474] +- [0.00543524 0.02143169 0.00064295 0.00080541]
+    projection: [740.9038587  740.5007521  275.50269775 235.4983118 ] +- [1.64154743 1.68136792 1.49172811 1.2055613 ]
+    reprojection error: [0.000000, 0.000001] +- [0.209093, 0.201507]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 6
+    Cols: 6
+    Size: 0.038 [m]
+    Spacing 0.011399999999999999 [m]
+
+------------------------------------------------------------------
+
+  Progress 226 / 396 	 Time remaining: 2s                  
+  Progress 227 / 396 	 Time remaining: 2s                  
+  Progress 228 / 396 	 Time remaining: 2s                  
+  Progress 229 / 396 	 Time remaining: 2s                  
+  Progress 230 / 396 	 Time remaining: 2s                  
+  Progress 231 / 396 	 Time remaining: 2s                  
+  Progress 232 / 396 	 Time remaining: 2s                  
+  Progress 233 / 396 	 Time remaining: 2s                  
+  Progress 234 / 396 	 Time remaining: 2s                  
+  Progress 235 / 396 	 Time remaining: 2s                  
+  Progress 236 / 396 	 Time remaining: 2s                  
+  Progress 237 / 396 	 Time remaining: 2s                  
+  Progress 238 / 396 	 Time remaining: 2s                  
+  Progress 239 / 396 	 Time remaining: 2s                  
+  Progress 240 / 396 	 Time remaining: 2s                  
+  Progress 241 / 396 	 Time remaining: 2s                  
+  Progress 242 / 396 	 Time remaining: 2s                  
+  Progress 243 / 396 	 Time remaining: 2s                  
+  Progress 244 / 396 	 Time remaining: 2s                  
+  Progress 245 / 396 	 Time remaining: 2s                  
+  Progress 246 / 396 	 Time remaining: 2s                  
+  Progress 247 / 396 	 Time remaining: 2s                  
+  Progress 248 / 396 	 Time remaining: 2s                  
+  Progress 249 / 396 	 Time remaining: 1s                  
+  Progress 250 / 396 	 Time remaining: 1s                  
+------------------------------------------------------------------
+
+Processed 251 of 396 views with 44 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.DistortedPinholeCameraGeometry'>
+    distortion: [ 0.07581516 -0.05062632 -0.000374    0.00035474] +- [0.00543524 0.02143169 0.00064295 0.00080541]
+    projection: [740.9038587  740.5007521  275.50269775 235.4983118 ] +- [1.64154743 1.68136792 1.49172811 1.2055613 ]
+    reprojection error: [0.000000, 0.000001] +- [0.209093, 0.201507]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 6
+    Cols: 6
+    Size: 0.038 [m]
+    Spacing 0.011399999999999999 [m]
+
+------------------------------------------------------------------
+
+  Progress 251 / 396 	 Time remaining: 1s                  
+  Progress 252 / 396 	 Time remaining: 1s                  
+  Progress 253 / 396 	 Time remaining: 1s                  
+  Progress 254 / 396 	 Time remaining: 1s                  
+  Progress 255 / 396 	 Time remaining: 1s                  
+  Progress 256 / 396 	 Time remaining: 1s                  
+  Progress 257 / 396 	 Time remaining: 1s                  
+  Progress 258 / 396 	 Time remaining: 1s                  
+  Progress 259 / 396 	 Time remaining: 1s                  
+  Progress 260 / 396 	 Time remaining: 1s                  
+  Progress 261 / 396 	 Time remaining: 1s                  
+  Progress 262 / 396 	 Time remaining: 1s                  
+  Progress 263 / 396 	 Time remaining: 1s                  
+  Progress 264 / 396 	 Time remaining: 1s                  
+  Progress 265 / 396 	 Time remaining: 1s                  
+  Progress 266 / 396 	 Time remaining: 1s                  
+  Progress 267 / 396 	 Time remaining: 1s                  
+  Progress 268 / 396 	 Time remaining: 1s                  
+  Progress 269 / 396 	 Time remaining: 1s                  
+  Progress 270 / 396 	 Time remaining: 1s                  
+  Progress 271 / 396 	 Time remaining: 1s                  
+  Progress 272 / 396 	 Time remaining: 1s                  
+  Progress 273 / 396 	 Time remaining: 1s                  
+  Progress 274 / 396 	 Time remaining: 1s                  
+  Progress 275 / 396 	 Time remaining: 1s                  
+------------------------------------------------------------------
+
+Processed 276 of 396 views with 44 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.DistortedPinholeCameraGeometry'>
+    distortion: [ 0.07581516 -0.05062632 -0.000374    0.00035474] +- [0.00543524 0.02143169 0.00064295 0.00080541]
+    projection: [740.9038587  740.5007521  275.50269775 235.4983118 ] +- [1.64154743 1.68136792 1.49172811 1.2055613 ]
+    reprojection error: [0.000000, 0.000001] +- [0.209093, 0.201507]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 6
+    Cols: 6
+    Size: 0.038 [m]
+    Spacing 0.011399999999999999 [m]
+
+------------------------------------------------------------------
+
+  Progress 276 / 396 	 Time remaining: 1s                  
+  Progress 277 / 396 	 Time remaining: 1s                  
+  Progress 278 / 396 	 Time remaining: 1s                  
+  Progress 279 / 396 	 Time remaining: 1s                  
+  Progress 280 / 396 	 Time remaining: 1s                  
+  Progress 281 / 396 	 Time remaining: 1s                  
+  Progress 282 / 396 	 Time remaining: 1s                  
+  Progress 283 / 396 	 Time remaining: 1s                  
+  Progress 284 / 396 	 Time remaining: 1s                  
+  Progress 285 / 396 	 Time remaining: 1s                  
+  Progress 286 / 396 	 Time remaining: 1s                  
+  Progress 287 / 396 	 Time remaining: 1s                  
+  Progress 288 / 396 	 Time remaining: 1s                  
+  Progress 289 / 396 	 Time remaining: 1s                  
+  Progress 290 / 396 	 Time remaining: 1s                  
+  Progress 291 / 396 	 Time remaining: 1s                  
+  Progress 292 / 396 	 Time remaining: 1s                  
+  Progress 293 / 396 	 Time remaining: 1s                  
+  Progress 294 / 396 	 Time remaining: 1s                  
+  Progress 295 / 396 	 Time remaining: 1s                  
+  Progress 296 / 396 	 Time remaining: 1s                  
+  Progress 297 / 396 	 Time remaining: 1s                  
+  Progress 298 / 396 	 Time remaining: 1s                  
+  Progress 299 / 396 	 Time remaining: 1s                  
+  Progress 300 / 396 	 Time remaining: 1s                  
+------------------------------------------------------------------
+
+Processed 301 of 396 views with 44 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.DistortedPinholeCameraGeometry'>
+    distortion: [ 0.07581516 -0.05062632 -0.000374    0.00035474] +- [0.00543524 0.02143169 0.00064295 0.00080541]
+    projection: [740.9038587  740.5007521  275.50269775 235.4983118 ] +- [1.64154743 1.68136792 1.49172811 1.2055613 ]
+    reprojection error: [0.000000, 0.000001] +- [0.209093, 0.201507]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 6
+    Cols: 6
+    Size: 0.038 [m]
+    Spacing 0.011399999999999999 [m]
+
+------------------------------------------------------------------
+
+  Progress 301 / 396 	 Time remaining: 1s                  
+  Progress 302 / 396 	 Time remaining: 1s                  
+  Progress 303 / 396 	 Time remaining: 1s                  
+  Progress 304 / 396 	 Time remaining: 1s                  
+  Progress 305 / 396 	 Time remaining: 1s                  
+  Progress 306 / 396 	 Time remaining: 1s                  
+  Progress 307 / 396 	 Time remaining: 1s                  
+  Progress 308 / 396 	 Time remaining: 1s                  
+  Progress 309 / 396 	 Time remaining: 1s                  
+  Progress 310 / 396 	 Time remaining: 1s                  
+  Progress 311 / 396 	 Time remaining: 1s                  
+  Progress 312 / 396 	 Time remaining: 1s                  
+  Progress 313 / 396 	 Time remaining: 1s                  
+  Progress 314 / 396 	 Time remaining: 1s                  
+  Progress 315 / 396 	 Time remaining: 1s                  
+  Progress 316 / 396 	 Time remaining: 1s                  
+  Progress 317 / 396 	 Time remaining: 1s                  
+  Progress 318 / 396 	 Time remaining: 1s                  
+  Progress 319 / 396 	 Time remaining: 1s                  
+  Progress 320 / 396 	 Time remaining: 0s                  
+  Progress 321 / 396 	 Time remaining: 0s                  
+  Progress 322 / 396 	 Time remaining: 0s                  
+  Progress 323 / 396 	 Time remaining: 0s                  
+  Progress 324 / 396 	 Time remaining: 0s                  
+  Progress 325 / 396 	 Time remaining: 0s                  
+------------------------------------------------------------------
+
+Processed 326 of 396 views with 44 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.DistortedPinholeCameraGeometry'>
+    distortion: [ 0.07581516 -0.05062632 -0.000374    0.00035474] +- [0.00543524 0.02143169 0.00064295 0.00080541]
+    projection: [740.9038587  740.5007521  275.50269775 235.4983118 ] +- [1.64154743 1.68136792 1.49172811 1.2055613 ]
+    reprojection error: [0.000000, 0.000001] +- [0.209093, 0.201507]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 6
+    Cols: 6
+    Size: 0.038 [m]
+    Spacing 0.011399999999999999 [m]
+
+------------------------------------------------------------------
+
+  Progress 326 / 396 	 Time remaining: 0s                  
+  Progress 327 / 396 	 Time remaining: 0s                  
+  Progress 328 / 396 	 Time remaining: 0s                  
+  Progress 329 / 396 	 Time remaining: 0s                  
+  Progress 330 / 396 	 Time remaining: 0s                  
+  Progress 331 / 396 	 Time remaining: 0s                  
+  Progress 332 / 396 	 Time remaining: 0s                  
+  Progress 333 / 396 	 Time remaining: 0s                  
+  Progress 334 / 396 	 Time remaining: 0s                  
+  Progress 335 / 396 	 Time remaining: 0s                  
+  Progress 336 / 396 	 Time remaining: 0s                  
+  Progress 337 / 396 	 Time remaining: 0s                  
+  Progress 338 / 396 	 Time remaining: 0s                  
+  Progress 339 / 396 	 Time remaining: 0s                  
+  Progress 340 / 396 	 Time remaining: 0s                  
+  Progress 341 / 396 	 Time remaining: 0s                  
+  Progress 342 / 396 	 Time remaining: 0s                  
+  Progress 343 / 396 	 Time remaining: 0s                  
+  Progress 344 / 396 	 Time remaining: 0s                  
+  Progress 345 / 396 	 Time remaining: 0s                  
+  Progress 346 / 396 	 Time remaining: 0s                  
+  Progress 347 / 396 	 Time remaining: 0s                  
+  Progress 348 / 396 	 Time remaining: 0s                  
+  Progress 349 / 396 	 Time remaining: 0s                  
+  Progress 350 / 396 	 Time remaining: 0s                  
+------------------------------------------------------------------
+
+Processed 351 of 396 views with 44 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.DistortedPinholeCameraGeometry'>
+    distortion: [ 0.07581516 -0.05062632 -0.000374    0.00035474] +- [0.00543524 0.02143169 0.00064295 0.00080541]
+    projection: [740.9038587  740.5007521  275.50269775 235.4983118 ] +- [1.64154743 1.68136792 1.49172811 1.2055613 ]
+    reprojection error: [0.000000, 0.000001] +- [0.209093, 0.201507]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 6
+    Cols: 6
+    Size: 0.038 [m]
+    Spacing 0.011399999999999999 [m]
+
+------------------------------------------------------------------
+
+  Progress 351 / 396 	 Time remaining: 0s                  
+  Progress 352 / 396 	 Time remaining: 0s                  
+  Progress 353 / 396 	 Time remaining: 0s                  
+  Progress 354 / 396 	 Time remaining: 0s                  
+  Progress 355 / 396 	 Time remaining: 0s                  
+  Progress 356 / 396 	 Time remaining: 0s                  
+  Progress 357 / 396 	 Time remaining: 0s                  
+  Progress 358 / 396 	 Time remaining: 0s                  
+  Progress 359 / 396 	 Time remaining: 0s                  
+  Progress 360 / 396 	 Time remaining: 0s                  
+  Progress 361 / 396 	 Time remaining: 0s                  
+  Progress 362 / 396 	 Time remaining: 0s                  
+  Progress 363 / 396 	 Time remaining: 0s                  
+  Progress 364 / 396 	 Time remaining: 0s                  
+  Progress 365 / 396 	 Time remaining: 0s                  
+  Progress 366 / 396 	 Time remaining: 0s                  
+  Progress 367 / 396 	 Time remaining: 0s                  
+  Progress 368 / 396 	 Time remaining: 0s                  
+  Progress 369 / 396 	 Time remaining: 0s                  
+  Progress 370 / 396 	 Time remaining: 0s                  
+  Progress 371 / 396 	 Time remaining: 0s                  
+  Progress 372 / 396 	 Time remaining: 0s                  
+  Progress 373 / 396 	 Time remaining: 0s                  
+  Progress 374 / 396 	 Time remaining: 0s                  
+  Progress 375 / 396 	 Time remaining: 0s                  
+------------------------------------------------------------------
+
+Processed 376 of 396 views with 46 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.DistortedPinholeCameraGeometry'>
+    distortion: [ 0.07687783 -0.05631425 -0.00043432  0.00026169] +- [0.00512978 0.01964344 0.00062379 0.00078184]
+    projection: [740.56814864 740.14931752 275.3093889  235.44785686] +- [1.58535187 1.61862401 1.45613025 1.16884357]
+    reprojection error: [-0.000001, 0.000001] +- [0.208391, 0.201552]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 6
+    Cols: 6
+    Size: 0.038 [m]
+    Spacing 0.011399999999999999 [m]
+
+------------------------------------------------------------------
+
+  Progress 376 / 396 	 Time remaining: 0s                  
+  Progress 377 / 396 	 Time remaining: 0s                  
+  Progress 378 / 396 	 Time remaining: 0s                  
+  Progress 379 / 396 	 Time remaining: 0s                  
+  Progress 380 / 396 	 Time remaining: 0s                  
+  Progress 381 / 396 	 Time remaining: 0s                  
+  Progress 382 / 396 	 Time remaining: 0s                  
+  Progress 383 / 396 	 Time remaining: 0s                  
+  Progress 384 / 396 	 Time remaining: 0s                  
+  Progress 385 / 396 	 Time remaining: 0s                  
+  Progress 386 / 396 	 Time remaining: 0s                  
+  Progress 387 / 396 	 Time remaining: 0s                  
+  Progress 388 / 396 	 Time remaining: 0s                  
+  Progress 389 / 396 	 Time remaining: 0s                  
+  Progress 390 / 396 	 Time remaining: 0s                  
+  Progress 391 / 396 	 Time remaining: 0s                  
+  Progress 392 / 396 	 Time remaining: 0s                  
+  Progress 393 / 396 	 Time remaining: 0s                  
+  Progress 394 / 396 	 Time remaining: 0s                  
+  Progress 395 / 396 	 Time remaining: 0s                  
+  Progress 396 / 396 	 Time remaining:                   
+
+All views have been processed.
+
+Starting final outlier filtering...
+
+  Progress 1 / 46 	 Time remaining: 0s                  
+  Progress 2 / 46 	 Time remaining: 0s                  
+  Progress 3 / 46 	 Time remaining: 1s                  
+  Progress 4 / 46 	 Time remaining: 1s                  
+  Progress 5 / 46 	 Time remaining: 1s                  
+  Progress 6 / 46 	 Time remaining: 1s                  
+  Progress 7 / 46 	 Time remaining: 1s                  
+  Progress 8 / 46 	 Time remaining: 1s                  
+  Progress 9 / 46 	 Time remaining: 1s                  
+  Progress 10 / 46 	 Time remaining: 0s                  
+  Progress 11 / 46 	 Time remaining: 0s                  
+  Progress 12 / 46 	 Time remaining: 0s                  
+  Progress 13 / 46 	 Time remaining: 0s                  
+  Progress 14 / 46 	 Time remaining: 0s                  
+  Progress 15 / 46 	 Time remaining: 0s                  
+  Progress 16 / 46 	 Time remaining: 0s                  
+  Progress 17 / 46 	 Time remaining: 0s                  
+  Progress 18 / 46 	 Time remaining: 0s                  
+  Progress 19 / 46 	 Time remaining: 0s                  
+  Progress 20 / 46 	 Time remaining: 0s                  
+  Progress 21 / 46 	 Time remaining: 0s                  
+  Progress 22 / 46 	 Time remaining: 0s                  
+  Progress 23 / 46 	 Time remaining: 0s                  
+  Progress 24 / 46 	 Time remaining: 0s                  
+  Progress 25 / 46 	 Time remaining: 0s                  
+  Progress 26 / 46 	 Time remaining: 0s                  
+  Progress 27 / 46 	 Time remaining: 0s                  
+  Progress 28 / 46 	 Time remaining: 0s                  
+  Progress 29 / 46 	 Time remaining: 0s                  
+  Progress 30 / 46 	 Time remaining: 0s                  
+  Progress 31 / 46 	 Time remaining: 0s                  
+  Progress 32 / 46 	 Time remaining: 0s                  
+  Progress 33 / 46 	 Time remaining: 0s                  
+  Progress 34 / 46 	 Time remaining: 0s                  
+  Progress 35 / 46 	 Time remaining: 0s                  
+  Progress 36 / 46 	 Time remaining: 0s                  
+  Progress 37 / 46 	 Time remaining: 0s                  
+  Progress 38 / 46 	 Time remaining: 0s                  
+  Progress 39 / 46 	 Time remaining: 0s                  
+  Progress 40 / 46 	 Time remaining: 0s                  
+  Progress 41 / 46 	 Time remaining: 0s                  
+  Progress 42 / 46 	 Time remaining: 0s                  
+  Progress 43 / 46 	 Time remaining: 0s                  
+  Progress 44 / 46 	 Time remaining: 0s                  
+  Progress 45 / 46 	 Time remaining: 0s                  
+  Progress 46 / 46 	 Time remaining:                   [33m[ WARN] [1796185917.544306]: Removed 95 outlier corners.[0m
+
+
+..................................................................
+
+Calibration complete.
+
+
+Processed 396 images with 41 images used
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.DistortedPinholeCameraGeometry'>
+    distortion: [ 0.07640176 -0.05467842 -0.00041267  0.00025885] +- [0.00537407 0.02038029 0.00065343 0.00082002]
+    projection: [740.22123303 739.82636374 275.28271013 235.54292111] +- [1.70245195 1.73925751 1.53456254 1.2219059 ]
+    reprojection error: [0.000001, -0.000000] +- [0.201562, 0.196241]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 6
+    Cols: 6
+    Size: 0.038 [m]
+    Spacing 0.011399999999999999 [m]
+
+Results written to:
+  Saving camera chain calibration to file: /data/camera_calib-camchain.yaml
+  Detailed results written to file: /data/camera_calib-results-cam.txt
+
+Generating result report...
+  Report written to /data/camera_calib-report-cam.pdf
+

@@ -1,0 +1,9 @@
+imu_node:
+  ros__parameters:
+    serial_port: "/dev/ttyAMA3"
+    baud_rate: 115200
+    expected_rate: 200.0
+    frame_id: "imu_link"
+    topic_name: "/imu/data_raw"
+    acc_range_g: 4.0
+    gyro_range_dps: 2000.0
