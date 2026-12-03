@@ -1,3 +1,6 @@
 [submodule "third_party/dm-vio"]
 	path = third_party/dm-vio
 	url = git@github.com:RuibinPi/dm-vio-private.git
+[submodule "src/dmvio_wrapper"]
+	path = src/dmvio_wrapper
+	url = https://github.com/RuibinPi/dmvio_ros2-wrapper.git
