@@ -1,4 +1,0 @@
-/imu/data_raw {"count": 16698, "first_header_ns": 1796185225049732383, "last_header_ns": 1796185308673697427, "rate_hz": 199.66764301614523, "non_increasing": 0, "gap_ms_min_median_p95_max": [0.096691, 5.006523, 5.4011477999999995, 9.871685], "record_minus_header_ms_median": 0.265467}
-/image_raw {"count": 2520, "first_header_ns": 1796185224057536000, "last_header_ns": 1796185307633738000, "rate_hz": 30.140158797835774, "non_increasing": 0, "gap_ms_min_median_p95_max": [31.808, 32.1, 36.032, 36.188], "record_minus_header_ms_median": 1017.3168185}
-imu_motion {"gyro_abs_peak_rad_s": [3.319363982674762, 1.8226674500502305, 1.3124057851910484], "accel_std_m_s2": [2.004737001966114, 4.468488212169938, 2.5848615874216]}
-quiet_windows []

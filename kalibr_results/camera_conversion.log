@@ -1,1 +1,0 @@
-/image_raw {"count": 2806, "first_header_ns": 1796184714735157000, "last_header_ns": 1796184807800763000, "rate_hz": 30.14002831507915, "non_increasing": 0, "gap_ms_min_median_p95_max": [31.197, 32.111, 36.03, 36.848], "record_minus_header_ms_median": 689.641332}
