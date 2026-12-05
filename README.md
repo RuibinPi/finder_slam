@@ -17,15 +17,22 @@ source install/setup.bash
 ros2 launch finder_imu imu.launch.py
 
 
-终端三：启动dmvio-ROS2
+终端三启动 DM-VIO
+
+```bash
 source /opt/ros/jazzy/setup.bash
 source "$HOME/finder_slam_ws/install/setup.bash"
 
 calib_dir="$HOME/finder_slam_ws/kalibr_results/dmvio_input"
+OVERRIDE_LAUNCH_PROCESS_OUTPUT=both \
 ros2 launch dmvio_ros2 dmvio.launch.py \
   calib:="$calib_dir/camera.txt" \
   imu_calib:="$calib_dir/camchain.yaml" \
   settings_file:="$calib_dir/settings.yaml" \
-  timeshift:=0.00529317472334094 \
+  timeshift:=0.004473644867059477 \
   gui:=true mode:=1 preset:=1 \
   experiment_root:="$HOME/experiment"
+```
+
+DM-VIO 的标准输出和错误输出会同时显示在终端并写入 `launch.log`。日志目录以启动时
+`All log files can be found below ...` 提示的路径为准，默认位于 `~/.ros/log/` 下。
