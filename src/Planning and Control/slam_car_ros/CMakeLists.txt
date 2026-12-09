@@ -10,8 +10,8 @@ find_package(std_msgs REQUIRED)
 find_package(tf2 REQUIRED)
 find_package(visualization_msgs REQUIRED)
 
-# 直接使用原工程的算法源码，Windows 演示和 ROS 2 共用同一份实现。
-get_filename_component(core_dir "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
+# 算法源码随 ROS 2 包分发，Windows 演示也引用这一份实现。
+set(core_dir "${CMAKE_CURRENT_SOURCE_DIR}/core")
 add_library(slamcar_core STATIC
   "${core_dir}/src/grid.cpp"
   "${core_dir}/src/navigation.cpp"

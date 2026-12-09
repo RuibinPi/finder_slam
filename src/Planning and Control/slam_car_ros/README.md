@@ -1,6 +1,6 @@
 # ROS 2 寻路与 DM-VIO 建图联调
 
-本说明用于 VMware 虚拟机中的 Ubuntu 24.04 和 ROS 2 Jazzy。Windows 二维窗口、串口和实车轮速演示请看[主工程 README](../../README.md)。
+本说明用于 Ubuntu 24.04 和 ROS 2 Jazzy，适用于虚拟机和车载计算板。完整课程工程的主 README 另有 Windows 二维窗口、串口和实车轮速演示的说明。
 
 ## 先选运行模式
 
@@ -25,6 +25,16 @@ source install/setup.bash
 ```
 
 看到 `1 package finished` 后就可以启动。源码更新后重新运行 `colcon build`。在新终端启动本包时，也要加载 Jazzy 和工作区的 `setup.bash`。
+
+### 合并到队友的 ROS 2 工作区
+
+把完整的 `slam_car_ros` 目录放到队友工作区的 `src` 下。包的 `core/src` 包含建图、寻路和仿真源码，`core/include/slamcar` 包含对应头文件。然后在工作区根目录执行：
+
+```bash
+source /opt/ros/jazzy/setup.bash
+colcon build --packages-select slam_car_ros
+source install/setup.bash
+```
 
 ## 跑一次模拟话题联调
 
