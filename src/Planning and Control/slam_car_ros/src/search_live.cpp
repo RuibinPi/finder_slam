@@ -90,8 +90,8 @@ public:
         state_pub_ = create_publisher<std_msgs::msg::String>("~/state", display_qos);
         velocity_pub_ = create_publisher<geometry_msgs::msg::Twist>("~/cmd_vel_preview", rclcpp::QoS(1));
 
-        const auto pose_topic = declare_parameter<std::string>("pose_topic", "/dmvio/pose");
-        const auto cloud_topic = declare_parameter<std::string>("cloud_topic", "/dmvio/points");
+        const auto pose_topic = declare_parameter<std::string>("pose_topic", "/metric_pose");
+        const auto cloud_topic = declare_parameter<std::string>("cloud_topic", "/dmvio/map_points");
         pose_sub_ = create_subscription<PoseMessage>(pose_topic, rclcpp::SensorDataQoS(),
             [this](PoseMessage::ConstSharedPtr message) { receivePose(*message); });
         cloud_sub_ = create_subscription<Cloud>(cloud_topic, rclcpp::SensorDataQoS(),

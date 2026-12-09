@@ -38,8 +38,8 @@ public:
         if (world_frame_.empty() || !std::isfinite(max_range_) || max_range_ <= 0.0) {
             throw std::invalid_argument("world_frame must be set and max_range must be positive");
         }
-        const auto pose_topic = declare_parameter<std::string>("pose_topic", "/dmvio/pose");
-        const auto cloud_topic = declare_parameter<std::string>("cloud_topic", "/dmvio/points");
+        const auto pose_topic = declare_parameter<std::string>("pose_topic", "/metric_pose");
+        const auto cloud_topic = declare_parameter<std::string>("cloud_topic", "/dmvio/map_points");
         pose_pub_ = create_publisher<Pose>(pose_topic, rclcpp::SensorDataQoS());
         cloud_pub_ = create_publisher<Cloud>(cloud_topic, rclcpp::SensorDataQoS());
         command_sub_ = create_subscription<Twist>("/slam_car_live/cmd_vel_preview", rclcpp::QoS(1),

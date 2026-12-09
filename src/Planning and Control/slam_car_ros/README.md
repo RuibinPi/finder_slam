@@ -42,16 +42,16 @@ ros2 topic echo /slam_car_live/cmd_vel_preview
 
 ## 接真实 DM-VIO 和点云
 
-| 数据 | 暂定话题 | 消息类型 |
+| 数据 | 默认话题 | 消息类型 |
 | --- | --- | --- |
-| DM-VIO 位姿 | `/dmvio/pose` | `geometry_msgs/msg/PoseStamped` |
-| 单次扫描点云 | `/dmvio/points` | `sensor_msgs/msg/PointCloud2` |
+| DM-VIO 位姿 | `/metric_pose` | `geometry_msgs/msg/PoseStamped` |
+| 单次扫描点云 | `/dmvio/map_points` | `sensor_msgs/msg/PointCloud2` |
 
-队友的话题名不同，就按实际名称启动。下面的两个话题名仅作示例。
+默认话题与队友当前的输出匹配。如果以后更名，可以用启动参数指定实际话题。
 
 ```bash
 ros2 launch slam_car_ros live_mapping.launch.py \
-  pose_topic:=/dmvio/metric_pose cloud_topic:=/lidar/points
+  pose_topic:=/robot/vio_pose cloud_topic:=/lidar/points
 ```
 
 - 位姿和点云使用米制。默认世界坐标系为 `dmvio_world`，Z 轴朝上。程序把位姿的平面位置作为车体中心。
@@ -65,6 +65,6 @@ ros2 launch slam_car_ros live_mapping.launch.py \
 
 | 现象 | 怎么检查 |
 | --- | --- |
-| `waiting_for_pose` | 用 `ros2 topic info /dmvio/pose` 检查发布者。若有发布者，再确认话题名、`header.frame_id` 和时间戳。 |
-| `waiting_for_point_cloud` | 检查点云发布者、`header.frame_id`，以及点云和位姿是否使用同一时钟。 |
+| `waiting_for_pose` | 用 `ros2 topic info /metric_pose` 检查发布者。若有发布者，再确认话题名、`header.frame_id` 和时间戳。 |
+| `waiting_for_point_cloud` | 用 `ros2 topic info /dmvio/map_points` 检查发布者，再确认 `header.frame_id` 和两路消息是否使用同一时钟。 |
 | RViz 报 GLSL 错误，地图无法显示 | 在启动命令前加 `QT_QPA_PLATFORM=xcb LIBGL_ALWAYS_SOFTWARE=1`，让虚拟机尝试软件渲染。加 `rviz:=false` 可以只查看话题和终端日志。 |

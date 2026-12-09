@@ -20,10 +20,10 @@ def generate_launch_description():
     rviz_config = PathJoinSubstitution([
         FindPackageShare("slam_car_ros"), "config", "search_live.rviz",
     ])
-    # 启动参数可替换队友的话题名，保留默认值时使用约定的占位话题。
+    # 默认接队友的 DM-VIO 话题，也可以用启动参数换成其他话题。
     return LaunchDescription([
-        DeclareLaunchArgument("pose_topic", default_value="/dmvio/pose"),
-        DeclareLaunchArgument("cloud_topic", default_value="/dmvio/points"),
+        DeclareLaunchArgument("pose_topic", default_value="/metric_pose"),
+        DeclareLaunchArgument("cloud_topic", default_value="/dmvio/map_points"),
         DeclareLaunchArgument("world_frame", default_value="dmvio_world"),
         DeclareLaunchArgument("sensor_frame", default_value=""),
         DeclareLaunchArgument("max_range", default_value="4.0"),
