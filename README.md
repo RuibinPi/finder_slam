@@ -21,6 +21,8 @@ ros2 bag play ~/experiment/bags/具体文件夹名称 \
 
 在 Orange Pi 6 上分别打开终端，按相机、IMU、DM-VIO 的顺序启动。三个终端使用相同的 ROS 2 域。
 
+相机、IMU、DM-VIO、YOLO 检测和规划控制的整套命令，以及 RViz2 中同时显示累计地图和目标点云的设置，见[板端实机联调](src/detection/README.md#板端实机联调)。
+
 ### 终端 1 · USB 相机
 
 ```bash
@@ -63,11 +65,12 @@ DM-VIO 的标准输出和错误输出会同时显示在终端并写入 `launch.l
 
 ### 终端 4 · 规划与控制（可选）
 
-补齐 `slam_car_ros` 依赖的 `grid.cpp`、`navigation.cpp`、`simulation.cpp` 和对应头文件并完成编译后，可启动规划与控制预览。
+构建 `slam_car_step_scan` 后，可启动停车扫描和分段探索的速度预览。
 
 ```bash
 source /opt/ros/jazzy/setup.bash
 source "$HOME/finder_slam_ws/install/setup.bash"
-ros2 launch slam_car_ros live_mapping.launch.py \
-  pose_topic:=/metric_pose cloud_topic:=/dmvio/map_points rviz:=false
+ros2 launch slam_car_step_scan step_scan.launch.py \
+  pose_topic:=/metric_pose cloud_topic:=/dmvio/map_points \
+  command_topic:=/slam_car_step_scan/cmd_vel_preview rviz:=false
 ```

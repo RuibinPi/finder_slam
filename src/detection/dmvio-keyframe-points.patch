@@ -1,0 +1,340 @@
+diff --git a/include/ROSOutputWrapper.h b/include/ROSOutputWrapper.h
+index 4a21cdb..e9dc59a 100644
+--- a/include/ROSOutputWrapper.h
++++ b/include/ROSOutputWrapper.h
+@@ -25,17 +25,21 @@
+ // ROS2 message includes
+ #include "std_msgs/msg/int32.hpp"
+ #include "geometry_msgs/msg/pose_stamped.hpp"
++#include "sensor_msgs/msg/image.hpp"
+ #include "sensor_msgs/msg/point_cloud2.hpp"
+ // Note: Ensure that the DM-VIO custom message is available in your workspace.
+ #include "dmvio_ros2/msg/dmvio_pose_msg.hpp"
+ 
++namespace dso { class Undistort; }
++
+ namespace dmvio
+ {
+ 
+ class ROSOutputWrapper : public dso::IOWrap::Output3DWrapper, public rclcpp::Node
+ {
+ public:
+-    ROSOutputWrapper();
++    ROSOutputWrapper(dso::Undistort &undistorter, bool useRawPixels);
++    void rememberImage(double shiftedStamp, const sensor_msgs::msg::Image::ConstSharedPtr &image);
+ 
+     /**
+      * Called once after each keyframe is optimized and passes the new transformation
+@@ -69,7 +73,19 @@ private:
+         std::vector<Eigen::Vector3f> points;  // DSO world, before metric conversion.
+     };
+ 
++    struct SourceImage
++    {
++        builtin_interfaces::msg::Time stamp;
++        sensor_msgs::msg::Image::ConstSharedPtr image;
++    };
++
+     void publishMapCloud();
++    void publishKeyframeCloud(double shiftedStamp, const builtin_interfaces::msg::Time &imageStamp,
++                              const std::vector<Eigen::Vector3f> &points,
++                              const std::vector<Eigen::Vector2f> &pixels,
++                              const Eigen::Matrix3d &dsoToMetric);
++    void publishKeyframeImage(double shiftedStamp);
++    void clearKeyframeCloud();
+ 
+     // These helpers run with the output mutex held, or during construction.
+     void publishStatus(int32_t status);
+@@ -84,8 +100,17 @@ private:
+ 
+     rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr pointCloudPublisher;
+     rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr mapCloudPublisher;
++    rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr keyframeCloudPublisher;
++    rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr keyframeImagePublisher;
+     rclcpp::TimerBase::SharedPtr mapCloudTimer;
+ 
++    dso::Undistort &undistorter;
++    const Eigen::Vector2i imageSize;
++    const bool useRawPixels;
++    std::mutex sourceImageMutex;
++    std::map<double, SourceImage> sourceImages;
++    bool keyframeOutputValid = false;
++
+     // Serializes the tracking and mapping callbacks with output invalidation.
+     std::mutex mutex;
+ 
+diff --git a/launch/dmvio.launch.py b/launch/dmvio.launch.py
+index 2c14723..68794e4 100644
+--- a/launch/dmvio.launch.py
++++ b/launch/dmvio.launch.py
+@@ -54,6 +54,9 @@ def _start_dmvio(context):
+         additional_env=environment,
+         parameters=[{
+             "publish_active_cloud": ParameterValue(LaunchConfiguration("publish_active_cloud"), value_type=bool),
++            "publish_keyframe_points": ParameterValue(
++                LaunchConfiguration("publish_keyframe_points"), value_type=bool
++            ),
+         }],
+         arguments=[
+             [TextSubstitution(text="calib="), LaunchConfiguration("calib")],
+@@ -89,6 +92,10 @@ def generate_launch_description():
+             "publish_active_cloud", default_value="false", choices=["true", "false"],
+             description="Publish the active-window point cloud alongside the accumulated map",
+         ),
++        DeclareLaunchArgument(
++            "publish_keyframe_points", default_value="false", choices=["true", "false"],
++            description="Publish metric keyframe points and their source images",
++        ),
+         DeclareLaunchArgument(
+             "experiment_root", default_value=str(Path.home() / "experiment"),
+             description="Parent directory for timestamped DM-VIO experiment results",
+diff --git a/src/ROSOutputWrapper.cpp b/src/ROSOutputWrapper.cpp
+index 0955f60..e25a030 100644
+--- a/src/ROSOutputWrapper.cpp
++++ b/src/ROSOutputWrapper.cpp
+@@ -11,6 +11,7 @@
+ #include <GTSAMIntegration/PoseTransformationIMU.h>
+ #include <sensor_msgs/point_cloud2_iterator.hpp>
+ #include <util/FrameShell.h>
++#include <util/Undistort.h>
+ 
+ #include <algorithm>
+ #include <chrono>
+@@ -92,8 +93,9 @@ sensor_msgs::msg::PointCloud2 packPointCloud(int64_t latestStamp, const std::vec
+ }
+ }  // namespace
+ 
+-ROSOutputWrapper::ROSOutputWrapper()
+-    : rclcpp::Node("dmvio")
++ROSOutputWrapper::ROSOutputWrapper(dso::Undistort &undistorter, bool useRawPixels)
++    : rclcpp::Node("dmvio"), undistorter(undistorter), imageSize(undistorter.getOriginalSize()),
++      useRawPixels(useRawPixels)
+ {
+     systemStatePublisher = create_publisher<std_msgs::msg::Int32>(
+         "system_status", rclcpp::QoS(1).transient_local());
+@@ -110,10 +112,60 @@ ROSOutputWrapper::ROSOutputWrapper()
+     }
+     mapCloudPublisher = create_publisher<sensor_msgs::msg::PointCloud2>(
+         "dmvio/map_points", rclcpp::QoS(1).transient_local());
++    rcl_interfaces::msg::ParameterDescriptor keyframeCloudOption;
++    keyframeCloudOption.description = "Publish metric keyframe points and their source images";
++    keyframeCloudOption.read_only = true;
++    if (declare_parameter<bool>("publish_keyframe_points", false, keyframeCloudOption))
++    {
++        keyframeCloudPublisher = create_publisher<sensor_msgs::msg::PointCloud2>(
++            "dmvio/keyframe_points", rclcpp::QoS(16));
++        keyframeImagePublisher = create_publisher<sensor_msgs::msg::Image>(
++            "dmvio/keyframe_image", rclcpp::QoS(8));
++    }
+     mapCloudTimer = create_wall_timer(std::chrono::seconds(1), [this] { publishMapCloud(); });
+     publishStatus(SystemStatus::VISUAL_INIT);
+ }
+ 
++void ROSOutputWrapper::rememberImage(double shiftedStamp, const sensor_msgs::msg::Image::ConstSharedPtr &image)
++{
++    if (!keyframeCloudPublisher || !std::isfinite(shiftedStamp))
++        return;
++    std::lock_guard<std::mutex> lock(sourceImageMutex);
++    // Keep the exact ROS header and a bounded window of recent source images.
++    constexpr size_t imageCacheFrames = 72;
++    sourceImages.try_emplace(shiftedStamp, SourceImage{image->header.stamp, image});
++    if (sourceImages.size() > imageCacheFrames)
++        sourceImages.erase(sourceImages.begin());
++}
++
++void ROSOutputWrapper::publishKeyframeImage(double shiftedStamp)
++{
++    if (keyframeImagePublisher->get_subscription_count() == 0)
++        return;
++
++    sensor_msgs::msg::Image::ConstSharedPtr image;
++    {
++        std::lock_guard<std::mutex> lock(sourceImageMutex);
++        const auto found = sourceImages.find(shiftedStamp);
++        if (found != sourceImages.end())
++            image = std::move(found->second.image);
++    }
++    // Release the image after relaying it once. Subsequent point updates still need its stamp.
++    if (image)
++        keyframeImagePublisher->publish(*image);
++}
++
++void ROSOutputWrapper::clearKeyframeCloud()
++{
++    if (!keyframeOutputValid)
++        return;
++    sensor_msgs::msg::PointCloud2 reset;
++    reset.header.frame_id = metricFrame;
++    reset.height = 1;
++    keyframeCloudPublisher->publish(reset);
++    keyframeOutputValid = false;
++}
++
+ void ROSOutputWrapper::publishTransformDSOToIMU(const TransformDSOToIMU &transform)
+ {
+     std::lock_guard<std::mutex> lock(mutex);
+@@ -135,6 +187,7 @@ void ROSOutputWrapper::publishTransformDSOToIMU(const TransformDSOToIMU &transfo
+     {
+         clearPointCloud();
+         clearMapCloud();
++        clearKeyframeCloud();
+     }
+ }
+ 
+@@ -178,6 +231,7 @@ void ROSOutputWrapper::invalidateMetricOutput(int32_t status)
+     publishStatus(status);
+     clearPointCloud();
+     clearMapCloud();
++    clearKeyframeCloud();
+ }
+ 
+ void ROSOutputWrapper::publishSystemStatus(SystemStatus status)
+@@ -265,7 +319,9 @@ void ROSOutputWrapper::publishKeyframes(std::vector<dso::FrameHessian *> &frames
+     const bool publishWindow = !final && scaleAvailable && pointCloudPublisher &&
+                                pointCloudPublisher->get_subscription_count() != 0;
+     Eigen::Matrix3d dsoToMetric;
+-    if (publishWindow)
++    const bool publishPixels = scaleAvailable && keyframeCloudPublisher &&
++                               keyframeCloudPublisher->get_subscription_count() != 0;
++    if (publishWindow || publishPixels)
+         dsoToMetric = transformDSOToIMU->getScale() * transformDSOToIMU->getR_dsoW_metricW().inverse().matrix();
+ 
+     std::vector<CloudPoint> windowPoints;
+@@ -286,6 +342,17 @@ void ROSOutputWrapper::publishKeyframes(std::vector<dso::FrameHessian *> &frames
+         snapshot->stamp = *stamp;
+         snapshot->finalized = final;
+         snapshot->points.reserve(keyframe->pointHessians.size() + keyframe->pointHessiansMarginalized.size());
++        std::optional<builtin_interfaces::msg::Time> imageStamp;
++        if (publishPixels)
++        {
++            std::lock_guard<std::mutex> imageLock(sourceImageMutex);
++            const auto found = sourceImages.find(frame->timestamp);
++            if (found != sourceImages.end())
++                imageStamp = found->second.stamp;
++        }
++        std::vector<Eigen::Vector2f> pixels;
++        if (imageStamp)
++            pixels.reserve(snapshot->points.capacity());
+         auto copyPoints = [&](const std::vector<dso::PointHessian *> &source, bool includeInWindow)
+         {
+             for (const auto *point : source)
+@@ -298,7 +365,11 @@ void ROSOutputWrapper::publishKeyframes(std::vector<dso::FrameHessian *> &frames
+                 const Eigen::Vector3d dsoPoint = camToWorld * (ray / inverseDepth);
+                 const Eigen::Vector3f cachedPoint = dsoPoint.cast<float>();
+                 if (cachedPoint.allFinite())
++                {
+                     snapshot->points.push_back(cachedPoint);
++                    if (imageStamp)
++                        pixels.emplace_back(point->u, point->v);
++                }
+ 
+                 if (publishWindow && includeInWindow)
+                 {
+@@ -315,6 +386,8 @@ void ROSOutputWrapper::publishKeyframes(std::vector<dso::FrameHessian *> &frames
+         copyPoints(keyframe->pointHessians, true);
+         // By the final callback the surviving points have moved into this container.
+         copyPoints(keyframe->pointHessiansMarginalized, false);
++        if (imageStamp && !pixels.empty())
++            publishKeyframeCloud(frame->timestamp, *imageStamp, snapshot->points, pixels, dsoToMetric);
+         keyframeClouds.insert_or_assign(keyframe->frameID, std::move(snapshot));
+         mapDirty = true;
+     }
+@@ -333,6 +406,49 @@ void ROSOutputWrapper::publishKeyframes(std::vector<dso::FrameHessian *> &frames
+     }
+ }
+ 
++void ROSOutputWrapper::publishKeyframeCloud(double shiftedStamp, const builtin_interfaces::msg::Time &imageStamp,
++                                           const std::vector<Eigen::Vector3f> &points,
++                                           const std::vector<Eigen::Vector2f> &pixels,
++                                           const Eigen::Matrix3d &dsoToMetric)
++{
++    sensor_msgs::msg::PointCloud2 cloud;
++    cloud.header.stamp = imageStamp;
++    cloud.header.frame_id = metricFrame;
++    cloud.height = 1;
++    cloud.is_dense = true;
++    const auto fieldType = sensor_msgs::msg::PointField::FLOAT32;
++    sensor_msgs::PointCloud2Modifier modifier(cloud);
++    modifier.setPointCloud2Fields(5, "x", 1, fieldType, "y", 1, fieldType, "z", 1, fieldType,
++                                  "u", 1, fieldType, "v", 1, fieldType);
++    modifier.resize(points.size());
++    sensor_msgs::PointCloud2Iterator<float> x(cloud, "x"), y(cloud, "y"), z(cloud, "z"), u(cloud, "u"), v(cloud, "v");
++    size_t count = 0;
++    for (size_t i = 0; i < points.size(); ++i)
++    {
++        const Eigen::Vector3f metric = (dsoToMetric * points[i].cast<double>()).cast<float>();
++        float undistortedU = pixels[i].x(), undistortedV = pixels[i].y();
++        float rawU = undistortedU, rawV = undistortedV;
++        if (!useRawPixels)
++            undistorter.distortCoordinates(&undistortedU, &undistortedV, &rawU, &rawV, 1);
++        if (!metric.allFinite() || !(rawU >= 0 && rawU < imageSize.x() && rawV >= 0 && rawV < imageSize.y()))
++            continue;
++        *x = metric.x();
++        *y = metric.y();
++        *z = metric.z();
++        *u = rawU;
++        *v = rawV;
++        ++x; ++y; ++z; ++u; ++v;
++        ++count;
++    }
++    if (count > 0)
++    {
++        modifier.resize(count);
++        keyframeCloudPublisher->publish(cloud);
++        publishKeyframeImage(shiftedStamp);
++        keyframeOutputValid = true;
++    }
++}
++
+ void ROSOutputWrapper::publishMapCloud()
+ {
+     std::vector<std::shared_ptr<const KeyframeCloud>> snapshots;
+diff --git a/src/main.cpp b/src/main.cpp
+index c5d63d5..e7466ae 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -85,7 +85,7 @@ double convertStamp(const builtin_interfaces::msg::Time& stamp)
+ }
+ 
+ // Callback for image messages
+-void vidCb(const sensor_msgs::msg::Image::ConstSharedPtr img)
++void vidCb(const sensor_msgs::msg::Image::ConstSharedPtr img, dmvio::ROSOutputWrapper &rosOutput)
+ {
+     double stamp = convertStamp(img->header.stamp) + timeshift;
+ 
+@@ -102,6 +102,7 @@ void vidCb(const sensor_msgs::msg::Image::ConstSharedPtr img)
+     std::unique_ptr<ImageAndExposure> undistImg(
+         undistorter->undistort<unsigned char>(&minImg, 1.0, stamp, 1.0f));
+ 
++    rosOutput.rememberImage(stamp, img);
+     imuInt.addImage(std::move(undistImg), stamp);
+ }
+ 
+@@ -369,15 +370,25 @@ int main(int argc, char** argv)
+     imuQos.keep_last(50);
+     rclcpp::Subscription<sensor_msgs::msg::Image>::SharedPtr imageSub;
+     rclcpp::Subscription<sensor_msgs::msg::Imu>::SharedPtr imuSub;
++    // Line three of the calibration selects the rectification mode.
++    std::ifstream cameraCalibration(mainSettings.calib);
++    std::string rectificationMode;
++    std::getline(cameraCalibration, rectificationMode);
++    std::getline(cameraCalibration, rectificationMode);
++    std::getline(cameraCalibration, rectificationMode);
++    const bool useRawPixels = rectificationMode == "none" &&
++                              benchmarkSetting_width == 0 && benchmarkSetting_height == 0;
++    auto rosOutput = std::make_shared<dmvio::ROSOutputWrapper>(*undistorter, useRawPixels);
+     if (rosbagFile == "")
+     {
+         imageSub = node->create_subscription<sensor_msgs::msg::Image>(
+-            imageTopic, imageQos, vidCb);
++            imageTopic, imageQos, [&rosOutput](sensor_msgs::msg::Image::ConstSharedPtr image) {
++                vidCb(image, *rosOutput);
++            });
+         imuSub = node->create_subscription<sensor_msgs::msg::Imu>(
+             imuTopic, imuQos, imuCb);
+     }
+ 
+-    auto rosOutput = std::make_shared<dmvio::ROSOutputWrapper>();
+     std::thread runThread(run, viewer.get(), std::ref(*rosOutput));
+ 
+     // Spin the map timer separately, while keeping sensor callbacks on the original executor.
