@@ -11,6 +11,7 @@ def generate_launch_description():
     strings = {
         "pose_topic": "/metric_pose",
         "cloud_topic": "/dmvio/map_points",
+        "target_topic": "/target_point",
         "free_map_topic": "/slam_car_step_scan/free_map",
         "world_frame": "dmvio_world",
         "command_topic": "/slam_car_step_scan/cmd_vel_preview",

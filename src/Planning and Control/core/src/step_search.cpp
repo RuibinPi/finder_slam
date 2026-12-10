@@ -37,7 +37,10 @@ const char* stepPhaseName(StepPhase phase) {
         case StepPhase::WaitingForFreeMap: return "waiting_for_free_map";
         case StepPhase::Planning: return "planning";
         case StepPhase::Following: return "following";
+        case StepPhase::StoppingForTarget: return "stopping_for_target";
+        case StepPhase::Arrived: return "arrived";
         case StepPhase::Finished: return "finished";
+        case StepPhase::TargetUnreachable: return "target_unreachable";
         case StepPhase::Blocked: return "blocked";
         case StepPhase::ScanTimeout: return "scan_timeout";
         case StepPhase::SnapshotTimeout: return "snapshot_timeout";
@@ -56,7 +59,8 @@ StepSearch::StepSearch(GridSpec spec, StepConfig config)
 }
 
 bool StepSearch::terminal() const {
-    return phase_ == StepPhase::Finished || phase_ == StepPhase::Blocked ||
+    return phase_ == StepPhase::Arrived || phase_ == StepPhase::Finished ||
+        phase_ == StepPhase::TargetUnreachable || phase_ == StepPhase::Blocked ||
         phase_ == StepPhase::ScanTimeout || phase_ == StepPhase::SnapshotTimeout;
 }
 
@@ -103,6 +107,14 @@ bool StepSearch::acceptSnapshot(std::int64_t stamp_ns, std::vector<bool> occupie
     rebuildMap();
     mission_.recordObservation(pose.pose);
     phase_ = known_ ? StepPhase::Planning : StepPhase::WaitingForFreeMap;
+    return true;
+}
+
+bool StepSearch::setTarget(Point3 point, double elapsed) {
+    // 目标中心直接投影到 XY，障碍层的高度切片不用于筛选识别结果。
+    if (terminal() || !std::isfinite(elapsed) || !std::isfinite(point.z) ||
+        !mission_.setTarget({point.x, point.y})) return false;
+    if (phase_ == StepPhase::Following) changePhase(StepPhase::StoppingForTarget, elapsed);
     return true;
 }
 
@@ -155,6 +167,11 @@ Velocity StepSearch::tick(double elapsed, std::optional<TimedPose> pose) {
                 phase_ = StepPhase::Planning;
             }
             return {};
+        case StepPhase::StoppingForTarget:
+            if (elapsed - phase_start_ >= config_.settle_seconds) {
+                changePhase(StepPhase::Planning, elapsed);
+            }
+            return {};
         case StepPhase::Planning:
         case StepPhase::Following: {
             const auto command = mission_.tick(elapsed, pose->pose);
@@ -167,8 +184,13 @@ Velocity StepSearch::tick(double elapsed, std::optional<TimedPose> pose) {
                     changePhase(StepPhase::StoppingBeforeScan, elapsed);
                     return {};
                 case State::Arrived:
+                    phase_ = StepPhase::Arrived;
+                    return {};
                 case State::NotFound:
                     phase_ = StepPhase::Finished;
+                    return {};
+                case State::TargetUnreachable:
+                    phase_ = StepPhase::TargetUnreachable;
                     return {};
                 default:
                     phase_ = StepPhase::Blocked;

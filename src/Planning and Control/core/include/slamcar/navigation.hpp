@@ -132,6 +132,7 @@ public:
     std::optional<Point2> target() const { return target_; }
     std::optional<Cell> goal() const { return goal_; }
     void recordObservation(Pose2 pose);
+    bool setTarget(Point2 position);
 
 private:
     void observe(double now, const Detection& detection);
@@ -157,7 +158,7 @@ private:
     bool approach_{};
     bool scanning_{};
     double scan_yaw_{}, scan_progress_{};  // 上次采样的朝向和累计转角，单位为弧度。
-    std::optional<Point2> target_;        // 已通过多帧确认的目标，本任务假定目标固定。
+    std::optional<Point2> target_;        // 已确认的固定目标。
     Point2 candidate_;                    // 尚在确认中的目标坐标，取有效观测的均值。
     std::optional<double> last_detection_;
     int detection_count_{};

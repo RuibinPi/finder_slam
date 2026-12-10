@@ -7,8 +7,8 @@ namespace slamcar {
 // 新版 ROS 节点与纯 C++ 测试共用此状态机。
 enum class StepPhase {
     WaitingForPose, StoppingBeforeScan, Scanning, StoppingAfterScan,
-    WaitingForSnapshot, WaitingForFreeMap, Planning, Following,
-    Finished, Blocked, ScanTimeout, SnapshotTimeout
+    WaitingForSnapshot, WaitingForFreeMap, Planning, Following, StoppingForTarget,
+    Arrived, Finished, TargetUnreachable, Blocked, ScanTimeout, SnapshotTimeout
 };
 
 const char* stepPhaseName(StepPhase phase);
@@ -35,6 +35,8 @@ public:
     void setKnownMap(std::vector<Occupancy> cells);
     bool acceptSnapshot(std::int64_t stamp_ns, std::vector<bool> occupied, TimedPose pose);
     bool canCacheSnapshot(std::int64_t stamp_ns) const;
+    bool setTarget(Point3 point, double elapsed);
+    std::optional<Point2> target() const { return mission_.target(); }
 
     StepPhase phase() const { return phase_; }
     bool terminal() const;

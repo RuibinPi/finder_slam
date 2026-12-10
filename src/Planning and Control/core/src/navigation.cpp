@@ -23,7 +23,11 @@ Cell offset(Cell a, Cell b) { return {a.x + b.x, a.y + b.y}; }
 double distance(Point2 a, Point2 b) { return std::hypot(a.x - b.x, a.y - b.y); }
 
 // 到格心的容许误差随地图分辨率调整，同一误差也用于给目标停车范围留余量。
-double goalTolerance(const GridSpec& spec) { return std::min(0.10, spec.resolution * 0.10); }
+double goalTolerance(const GridSpec& spec, const NavigationConfig& config) {
+    // 分段预览的低速底盘按约三厘米接收路点，避免反复追点。
+    if (config.external_observation) return std::min(0.035, spec.resolution * 0.65);
+    return std::min(0.10, spec.resolution * 0.10);
+}
 
 int index(const GridSpec& spec, Cell p) { return p.y * spec.width + p.x; }
 
@@ -137,7 +141,7 @@ std::optional<Cell> approachGoal(const OccupancyGrid& map, const NavigationConfi
     std::optional<Cell> best;
     double best_score = std::numeric_limits<double>::infinity();
     const double preferred = (cfg.approach_min + cfg.approach_max) / 2;
-    const double tolerance = goalTolerance(spec);
+    const double tolerance = goalTolerance(spec, cfg);
     // 候选点需要能走到、能看到目标，并落在合适的停车距离内。
     // 给格心的距离上下界各留一份跟踪误差，以免停车时越出允许范围。
     for (int i = 0; i < static_cast<int>(reachable.distance.size()); ++i) {
@@ -286,9 +290,15 @@ void Mission::observe(double now, const Detection& detection) {
     candidate_.y += (detection.position.y - candidate_.y) / detection_count_;
     if (detection_count_ >= config_.confirmation_frames) {
         // 确认后退出当前的探索路线或观察转圈，让下一次选点优先考虑接近目标。
-        target_ = candidate_;
-        clearPlan();
+        setTarget(candidate_);
     }
+}
+
+bool Mission::setTarget(Point2 position) {
+    if (target_ || !map_.cellAt(position)) return false;
+    target_ = position;
+    clearPlan();
+    return true;
 }
 
 void Mission::refreshCosts() {
@@ -342,9 +352,7 @@ bool Mission::choosePlan(Cell start) {
 
 Velocity Mission::follow(Pose2 pose) {
     state_ = approach_ ? State::ApproachingTarget : State::Exploring;
-    // 分段实车预览按约三厘米接收路点，避免原来的半厘米容差让低速底盘反复追点。
-    const double tolerance = config_.external_observation
-        ? std::min(0.035, map_.spec().resolution * 0.65) : goalTolerance(map_.spec());
+    const double tolerance = goalTolerance(map_.spec(), config_);
     while (next_waypoint_ < waypoints_.size()) {
         const Point2 point = map_.center(waypoints_[next_waypoint_]);
         const double remaining = distance(pose.position, point);

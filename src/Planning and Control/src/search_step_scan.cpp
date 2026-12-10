@@ -4,6 +4,7 @@
 #include "slamcar/step_projection.hpp"
 #include "slamcar/step_search.hpp"
 
+#include <geometry_msgs/msg/point_stamped.hpp>
 #include <geometry_msgs/msg/twist.hpp>
 #include <rclcpp/rclcpp.hpp>
 #include <std_msgs/msg/string.hpp>
@@ -33,6 +34,7 @@ using slamcar::StepPhase;
 using Clock = std::chrono::steady_clock;
 using Cloud = sensor_msgs::msg::PointCloud2;
 using Pose = geometry_msgs::msg::PoseStamped;
+using Target = geometry_msgs::msg::PointStamped;
 using Grid = nav_msgs::msg::OccupancyGrid;
 using Twist = geometry_msgs::msg::Twist;
 using State = std_msgs::msg::String;
@@ -57,6 +59,7 @@ public:
         path_pub_ = create_publisher<nav_msgs::msg::Path>("~/plan", display);
         trail_pub_ = create_publisher<nav_msgs::msg::Path>("~/trail", display);
         pose_pub_ = create_publisher<Pose>("~/pose", display);
+        target_pub_ = create_publisher<Target>("~/target_2d", display);
         state_pub_ = create_publisher<State>("~/state", display);
         count_pub_ = create_publisher<Count>("~/snapshot_count", display);
         const auto output = declare_parameter<std::string>("command_topic", "/slam_car_step_scan/cmd_vel_preview");
@@ -67,6 +70,9 @@ public:
         cloud_sub_ = create_subscription<Cloud>(
             declare_parameter<std::string>("cloud_topic", "/dmvio/map_points"), rclcpp::SensorDataQoS(),
             [this](Cloud::ConstSharedPtr message) { onCloud(std::move(message)); });
+        target_sub_ = create_subscription<Target>(
+            declare_parameter<std::string>("target_topic", "/target_point"), rclcpp::SensorDataQoS(),
+            [this](Target::ConstSharedPtr message) { onTarget(*message); });
         free_map_sub_ = create_subscription<Grid>(
             declare_parameter<std::string>("free_map_topic", "/slam_car_step_scan/free_map"), display,
             [this](Grid::ConstSharedPtr message) { onKnownMap(std::move(message)); });
@@ -76,6 +82,10 @@ public:
     }
 
 private:
+    double elapsedSeconds() const {
+        return std::chrono::duration<double>(Clock::now() - started_).count();
+    }
+
     void configureKnownBounds(const std::vector<double>& bounds) {
         if (bounds.empty()) return;
         if (bounds.size() != 4 || !std::isfinite(bounds[0]) || !std::isfinite(bounds[1]) ||
@@ -144,6 +154,21 @@ private:
         cloud_ = std::move(message);
     }
 
+    void onTarget(const Target& message) {
+        if (message.header.frame_id != world_) {
+            RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 3000,
+                "Target frame '%s' does not match world_frame '%s'", message.header.frame_id.c_str(), world_.c_str());
+            return;
+        }
+        const auto& point = message.point;
+        if (!search_.setTarget({point.x, point.y, point.z}, elapsedSeconds())) return;
+        auto projected = message;
+        projected.point.z = 0.0;
+        target_pub_->publish(projected);
+        RCLCPP_INFO(get_logger(), "Accepted target (%.3f, %.3f, %.3f) m, projected to XY",
+                    point.x, point.y, point.z);
+    }
+
     void onKnownMap(Grid::ConstSharedPtr message) {
         if (message->header.frame_id != world_) {
             RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 3000,
@@ -192,7 +217,7 @@ private:
     void tick() {
         const auto stamp = now();
         const Stamp now_ns = stamp.nanoseconds();
-        const auto elapsed = std::chrono::duration<double>(Clock::now() - started_).count();
+        const auto elapsed = elapsedSeconds();
         std::optional<slamcar::TimedPose> pose;
         if (latest_pose_ && now_ns >= latest_pose_->stamp_ns &&
             now_ns - latest_pose_->stamp_ns <= 350'000'000) pose = latest_pose_;
@@ -258,11 +283,13 @@ private:
     std::optional<std::size_t> map_revision_, last_count_;
     std::optional<StepPhase> last_phase_;
     rclcpp::Subscription<Pose>::SharedPtr pose_sub_;
+    rclcpp::Subscription<Target>::SharedPtr target_sub_;
     rclcpp::Subscription<Cloud>::SharedPtr cloud_sub_;
     rclcpp::Subscription<Grid>::SharedPtr free_map_sub_;
     rclcpp::Publisher<Grid>::SharedPtr map_pub_;
     rclcpp::Publisher<nav_msgs::msg::Path>::SharedPtr path_pub_, trail_pub_;
     rclcpp::Publisher<Pose>::SharedPtr pose_pub_;
+    rclcpp::Publisher<Target>::SharedPtr target_pub_;
     rclcpp::Publisher<State>::SharedPtr state_pub_;
     rclcpp::Publisher<Count>::SharedPtr count_pub_;
     rclcpp::Publisher<Twist>::SharedPtr command_pub_;

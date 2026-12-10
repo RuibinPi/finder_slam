@@ -35,6 +35,15 @@ Visualization Manager:
         Durability Policy: Transient Local
         Reliability Policy: Reliable
         Value: /slam_car_step_scan/trail
+    - Class: rviz_default_plugins/PointStamped
+      Name: Projected target
+      Enabled: true
+      Color: 220; 65; 30
+      Radius: 0.065
+      Topic:
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Value: /slam_car_step_scan/target_2d
     - Class: rviz_default_plugins/Pose
       Name: Robot pose
       Color: 24; 40; 51

@@ -4,6 +4,7 @@
 
 #include <cmath>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
 #include <utility>
 
@@ -103,13 +104,60 @@ void stopTest() {
     check(no_pose.tick(0.20, std::nullopt).angular == 0 &&
           no_pose.phase() == StepPhase::WaitingForPose, "stale pose must stop rotation");
 }
+
+void targetTest() {
+    StepSearch search(spec);
+    search.setKnownMap(std::vector<Occupancy>(cells, Occupancy::Free));
+    const Point3 target{0.90, -0.25, 0.75};
+    const auto target_cell = search.map().cellAt({target.x, target.y}).value();
+    Pose2 pose{{0.05, 0.05}, 0.0};
+    Velocity command{};
+    bool received = false;
+    std::size_t revision = 0;
+    const double dt = 0.04;
+    for (int i = 0; i < 1500; ++i) {
+        const double now = i * dt;
+        pose = advancePose(pose, command, dt);
+        command = search.tick(now, timed(pose, now));
+        if (search.phase() == StepPhase::WaitingForSnapshot) {
+            std::vector<bool> marks(cells);
+            markSnapshotPoint(search.map(), {target.x, target.y, 0.0}, marks);
+            check(search.acceptSnapshot(timed(pose, now).stamp_ns, std::move(marks), timed(pose, now)),
+                  "target test needs a stopped snapshot");
+        }
+        if (!received && search.phase() == StepPhase::Following) {
+            check(!search.setTarget({target.x, target.y, std::numeric_limits<double>::quiet_NaN()}, now) &&
+                  !search.setTarget({99.0, target.y, target.z}, now), "invalid targets must be ignored");
+            revision = search.map().revision();
+            check(search.setTarget(target, now), "a target above the obstacle slice must still be accepted");
+            check(search.target()->x == target.x && search.target()->y == target.y &&
+                  !search.setTarget({1.0, 1.0, 0.2}, now), "the first confirmed target must stay fixed");
+            command = search.tick(now + dt / 2, timed(pose, now + dt / 2));
+            check(search.phase() == StepPhase::StoppingForTarget && command.linear == 0 && command.angular == 0,
+                  "the exploration route must stop before planning toward the target");
+            received = true;
+        }
+        if (received) {
+            check(search.snapshotCount() == 1 && search.map().revision() == revision &&
+                  search.map().at(target_cell) == Occupancy::Occupied, "target handling must preserve the frozen map");
+        }
+        if (search.phase() == StepPhase::Arrived) {
+            const auto distance = std::hypot(pose.position.x - target.x, pose.position.y - target.y);
+            check(distance >= 0.40 && distance <= 0.50 && command.linear == 0 && command.angular == 0,
+                  "the car must stop at a reachable point beside the target");
+            return;
+        }
+    }
+    throw std::runtime_error("The target approach did not complete");
+}
 }  // namespace
 
 int main() {
     try {
         cycleTest();
         stopTest();
-        std::cout << "Two scan cycles, fixed slice, frozen driving map and stop conditions passed\n";
+        targetTest();
+        std::cout << "Scan cycles, fixed slice, stop conditions and target approach passed\n";
         return 0;
     } catch (const std::exception& error) {
         std::cerr << error.what() << '\n';
