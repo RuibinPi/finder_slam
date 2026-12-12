@@ -105,7 +105,7 @@ enum class State {
 const char* stateName(State state);
 
 struct NavigationConfig {
-    double robot_clearance{0.15};      // 车身外接圆半径加预留间隙，单位为米。
+    double robot_clearance{0.05};      // 车身外接圆半径加预留间隙，单位为米。
     double coverage_spacing{0.95};    // 判断补扫区域是否已从附近观察过的距离，单位为米。
     double approach_min{0.40};        // 距目标的最小停车距离，单位为米。
     double approach_max{0.50};        // 距目标的最大停车距离，单位为米。

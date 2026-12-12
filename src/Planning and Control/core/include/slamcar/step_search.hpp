@@ -21,7 +21,7 @@ struct TimedPose {
 struct StepConfig {
     double max_linear{0.14};
     double scan_angular{0.55};
-    double robot_clearance{0.15};
+    double robot_clearance{0.05};
     double settle_seconds{0.35};
     double observation_timeout{25.0};
     double snapshot_timeout{6.0};

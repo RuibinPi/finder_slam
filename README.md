@@ -19,9 +19,17 @@ ros2 bag play ~/experiment/bags/具体文件夹名称 \
 
 ## 系统启动
 
-在 Orange Pi 6 上分别打开终端，按相机、IMU、DM-VIO 的顺序启动。三个终端使用相同的 ROS 2 域。
+在 Orange Pi 6 上分别打开终端，依次启动相机、IMU、DM-VIO 和目标检测。所有终端使用相同的 ROS 2 域。规划控制根据联调目的选择速度预览或实车模式。
 
-相机、IMU、DM-VIO、YOLO 检测和规划控制的整套命令，以及 RViz2 中同时显示累计地图和目标点云的设置，见[板端实机联调](src/detection/README.md#板端实机联调)。
+RViz2 中同时显示累计地图和目标点云的设置见[检测模块说明](src/detection/README.md#rviz2-同时查看累计地图和目标点云)。
+
+更新规划源码后，在启动规划节点前重新编译一次。
+
+```bash
+cd ~/finder_slam_ws
+source /opt/ros/jazzy/setup.bash
+MAKEFLAGS=-j2 colcon build --base-paths src --packages-select slam_car_step_scan --executor sequential
+```
 
 ### 终端 1 · USB 相机
 
@@ -48,29 +56,80 @@ source /opt/ros/jazzy/setup.bash
 source "$HOME/finder_slam_ws/install/setup.bash"
 
 calib_dir="$HOME/finder_slam_ws/kalibr_results/dmvio_input"
+timeshift=$(awk '$1 == "timeshift_cam_imu:" {print $2; exit}' "$calib_dir/camchain.yaml")
 OVERRIDE_LAUNCH_PROCESS_OUTPUT=both ros2 launch dmvio_ros2 dmvio.launch.py \
   calib:="$calib_dir/camera.txt" \
   imu_calib:="$calib_dir/camchain.yaml" \
   settings_file:="$calib_dir/settings.yaml" \
   image_topic:=/image_raw imu_topic:=/imu/data_raw \
-  timeshift:=0.004473644867059477 \
-  gui:=false mode:=1 preset:=1 \
+  timeshift:="$timeshift" \
+  gui:=false mode:=1 preset:=1 publish_keyframe_points:=true \
   experiment_root:="$HOME/experiment"
 ```
 
-通过 SSH 运行时使用 `gui:=false`。在板子的图形桌面上需要 Pangolin 窗口时，可改为 `gui:=true`。这里的 `timeshift` 来自当前相机–IMU 标定，更换标定文件时应使用对应的时间偏移。
+通过 SSH 运行时使用 `gui:=false`。在板子的图形桌面上需要 Pangolin 窗口时，可改为 `gui:=true`。`timeshift` 从当前相机–IMU 标定读取。`publish_keyframe_points:=true` 为检测节点提供同一时间戳的关键帧原图和点云。
 
 DM-VIO 的标准输出和错误输出会同时显示在终端并写入 `launch.log`。日志目录以启动时
 `All log files can be found below ...` 提示的路径为准，默认位于 `~/.ros/log/` 下。
 
-### 终端 4 · 规划与控制（可选）
+### 终端 4 · 目标检测
 
-构建 `slam_car_step_scan` 后，可启动停车扫描和分段探索的速度预览。
+```bash
+cd ~/finder_slam_ws
+./src/detection/run_target.sh
+```
+
+`finder_target` 发布 `/target_point`。检查 DM-VIO 是否已进入 VIO 状态 `2`，并用 `width` 查看目标点云的点数。
+
+```bash
+source /opt/ros/jazzy/setup.bash
+source "$HOME/finder_slam_ws/install/setup.bash"
+ros2 topic echo /system_status --qos-durability transient_local --once
+ros2 topic echo /target_point --field width
+```
+
+### 终端 5 · 规划与控制实车模式
+
+实车模式需要先按 STM32 固件的协议启动串口桥，使其打开 `/dev/ttyUSB0` 并订阅 `/cmd_vel`。可以用下面的命令检查 USB 串口和桥的订阅端点。
+
+```bash
+source /opt/ros/jazzy/setup.bash
+source "$HOME/finder_slam_ws/install/setup.bash"
+ls -l /dev/ttyUSB0 /dev/serial/by-id/
+ros2 topic info /cmd_vel -v
+```
+
+确认串口桥已接通、VIO 位姿有效，且车身周围有原地扫描空间后，启动规划控制。这个命令将速度发布到实车话题 `/cmd_vel`，启动后小车会尝试原地扫描。
 
 ```bash
 source /opt/ros/jazzy/setup.bash
 source "$HOME/finder_slam_ws/install/setup.bash"
 ros2 launch slam_car_step_scan step_scan.launch.py \
   pose_topic:=/metric_pose cloud_topic:=/dmvio/map_points \
-  command_topic:=/slam_car_step_scan/cmd_vel_preview rviz:=false
+  target_topic:=/target_point free_map_topic:=/slam_car_step_scan/free_map \
+  world_frame:=dmvio_world command_topic:=/cmd_vel use_sim_time:=false rviz:=false
+```
+
+分段探索还需要可信的可通行区。可提供 `/slam_car_step_scan/free_map`，或通过 `params_file` 加载实测的 `known_free_bounds`。参数格式见[规划与控制说明](src/Planning%20and%20Control/README.md)。
+
+在另一个已加载 ROS 2 环境的终端检查当前阶段和速度。
+
+```bash
+source /opt/ros/jazzy/setup.bash
+source "$HOME/finder_slam_ws/install/setup.bash"
+ros2 topic echo /slam_car_step_scan/state --qos-durability transient_local --once
+ros2 topic info /cmd_vel -v
+ros2 topic echo /cmd_vel --once
+```
+
+### 速度预览
+
+只检查规划输出时，用下面的命令启动规划。串口桥接实车前可在此模式查看 `/slam_car_step_scan/cmd_vel_preview`。
+
+```bash
+source /opt/ros/jazzy/setup.bash
+source "$HOME/finder_slam_ws/install/setup.bash"
+ros2 launch slam_car_step_scan step_scan.launch.py \
+  pose_topic:=/metric_pose cloud_topic:=/dmvio/map_points \
+  target_topic:=/target_point command_topic:=/slam_car_step_scan/cmd_vel_preview rviz:=false
 ```

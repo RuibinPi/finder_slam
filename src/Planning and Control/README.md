@@ -49,7 +49,7 @@ ros2 launch slam_car_step_scan demo.launch.py
 | `settle_seconds` | `0.35` 秒 | 原地扫描前及扫描结束后的零速等待时间。 |
 | `observation_timeout` | `25.0` 秒 | 一次原地旋转的超时。降低 `scan_angular` 时，要给 `6.28 / scan_angular` 算出的理论旋转时间留出余量。 |
 | `snapshot_timeout` | `6.0` 秒 | 转完并停稳后，等待有效点云快照的最长时间。 |
-| `robot_clearance` | `0.15` m | 路径规划预留的车身外接半径和额外间隙之和。 |
+| `robot_clearance` | `0.05` m | 路径规划预留的车身外接半径和额外间隙之和。 |
 
 `scan_angular` 控制原地扫描。沿路径行驶时的转向上限由 [`core/include/slamcar/navigation.hpp`](core/include/slamcar/navigation.hpp) 中的 `max_angular` 控制，默认 `0.90` rad/s。目前调整这个转向上限需要改 C++ 并重新编译。
 
@@ -68,7 +68,7 @@ slam_car_step_scan:
   ros__parameters:
     max_linear: 0.10
     scan_angular: 0.40
-    robot_clearance: 0.15
+    robot_clearance: 0.05
     settle_seconds: 0.35
     observation_timeout: 25.0
     snapshot_timeout: 6.0

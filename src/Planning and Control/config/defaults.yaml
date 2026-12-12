@@ -2,7 +2,7 @@ slam_car_step_scan:
   ros__parameters:
     max_linear: 0.14
     scan_angular: 0.55
-    robot_clearance: 0.15
+    robot_clearance: 0.05
     settle_seconds: 0.35
     observation_timeout: 25.0
     snapshot_timeout: 6.0
